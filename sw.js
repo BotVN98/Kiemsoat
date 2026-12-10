@@ -1,6 +1,6 @@
 // Tăng số phiên bản (v1 -> v2) mỗi lần bạn sửa index.html để điện thoại nhận bản mới
-const V = 'gsbhx-v1';
-const PRE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const V = 'gsbhx-v2';
+const PRE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(PRE)).then(() => self.skipWaiting()));
 });
