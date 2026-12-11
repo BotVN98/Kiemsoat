@@ -1,8 +1,10 @@
-// Tăng số phiên bản (v1 -> v2) mỗi lần bạn sửa index.html để điện thoại nhận bản mới
-const V = 'gsbhx-v2';
-const PRE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+// Tăng số phiên bản (v3 -> v4) mỗi lần bạn sửa index.html để điện thoại nhận bản mới
+const V = 'gsbhx-v3';
+const PRE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+  'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(PRE)).then(() => self.skipWaiting()));
+  // thêm từng file: thiếu một file (ví dụ icon) cũng không làm hỏng cả lần cài
+  e.waitUntil(caches.open(V).then(c => Promise.all(PRE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim()));
