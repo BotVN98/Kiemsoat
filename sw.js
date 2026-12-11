@@ -1,5 +1,5 @@
 // Tăng số phiên bản (v3 -> v4) mỗi lần bạn sửa index.html để điện thoại nhận bản mới
-const V = 'gsbhx-v4';
+const V = 'gsbhx-v5';
 const PRE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'];
 self.addEventListener('install', e => {
